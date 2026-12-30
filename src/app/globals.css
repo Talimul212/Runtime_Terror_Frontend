@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* Colours come from the SkillMatch logo: blue, yellow and teal. */
+@theme {
+  --font-sans: var(--font-schibsted), var(--font-anek), system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-anek), system-ui, sans-serif;
+
+  --color-canvas: #f2f6ff;
+  --color-surface: #ffffff;
+  --color-ink: #0a1330;
+  --color-muted: #4d5976;
+  --color-line: #d8e1f3;
+  --color-brand: #1a5cf0;
+  --color-brand-strong: #0f41b8;
+  --color-brand-deep: #0a2a80;
+  --color-brand-soft: #e3ecff;
+  --color-on-brand: #ffffff;
+  --color-leaf: #0b7566;
+  --color-leaf-bright: #20b8a0;
+  --color-leaf-soft: #d5f5ee;
+  --color-sun: #ffb81c;
+  --color-sun-strong: #f5a300;
+  --color-sun-soft: #fff0cc;
+  --color-coral: #c93a1b;
+  --color-coral-soft: #ffe4dc;
+  --color-violet: #6237d6;
+  --color-violet-soft: #ece5ff;
+  --color-danger: #b3261e;
+  --color-night: #0a1330;
+
+  --shadow-card:
+    0 1px 2px rgb(10 42 128 / 0.06), 0 6px 20px rgb(10 42 128 / 0.07);
+  --shadow-lift:
+    0 4px 8px rgb(10 42 128 / 0.08), 0 18px 40px rgb(10 42 128 / 0.18);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-settle: settle 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-blink: blink 4.5s infinite;
+  --animate-marquee: marquee 45s linear infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* The photo of a page header comes to rest */
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+/* The eyes of CareerBot */
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Used by CountUp */
+@property --shown {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes count-up {
+  from {
+    --shown: 0;
+  }
+}
+.count-up {
+  --shown: var(--count);
+  counter-reset: shown var(--shown);
+  animation: count-up 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.count-up::after {
+  content: counter(shown);
+}
+.count-up-bn::after {
+  content: counter(shown, bengali);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-display font-extrabold tracking-tight text-balance;
+  }
+  h3 {
+    @apply font-bold tracking-tight;
+  }
+  /* Bangla letters reach higher and lower than Latin ones */
+  :lang(bn) :is(h1, h2, h3) {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun-strong);
+    outline-offset: 2px;
+  }
+}
+
+/* Slim scrollbar in the colours of the website, without arrows */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-canvas);
+  border-radius: 99px;
+  background: linear-gradient(var(--color-brand), var(--color-leaf-bright));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-strong);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-brand) var(--color-canvas);
+    scrollbar-width: thin;
+  }
+}
+
+/* Our own arrow, because the browser puts its arrow too close to the edge */
+@layer components {
+  select.field,
+  select.search-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%231a5cf0' stroke-width='2.5' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-surface shadow-card;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply bg-brand text-on-brand hover:bg-brand-strong;
+}
+@utility btn-sun {
+  @apply bg-sun text-night hover:bg-sun-strong;
+}
+@utility btn-quiet {
+  @apply border-2 border-line bg-surface text-ink hover:border-brand hover:text-brand;
+}
+@utility field {
+  @apply min-h-12 w-full rounded-xl border-2 border-line bg-surface px-3.5 py-2.5 text-ink placeholder:text-muted focus:border-brand;
+}
+/* Comes up softly when it scrolls into view. Older browsers just show it. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+/* A bar that shows how far a text is read. Older browsers show nothing. */
+@utility read-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+  @supports (animation-timeline: scroll()) {
+    transform: none;
+    animation: grow-x linear both;
+    animation-timeline: scroll();
+  }
+}
+@utility chip {
+  @apply inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3.5 font-bold transition hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
+}
+@utility field-label {
+  @apply mb-1.5 block text-sm font-bold;
+}
+@utility link {
+  @apply font-bold text-brand underline-offset-4 hover:underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@page {
+  margin: 16mm;
+}
